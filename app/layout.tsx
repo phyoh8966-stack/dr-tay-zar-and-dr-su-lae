@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = "https://tay-zar-aung-and-su-lae-mon.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tay-zar-and-su-lae.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
   description:
     "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
@@ -10,11 +12,11 @@ export const metadata: Metadata = {
     title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
     description:
       "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
-    url: "https://tay-zar-and-su-lae.vercel.app",
+    url: siteUrl,
     siteName: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding",
     images: [
       {
-        url: "/opengraph-image.jpg",
+        url: `${siteUrl}/og-image.jpg?v=3`,
         width: 1200,
         height: 630,
         alt: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding Invitation",
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
     title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
     description:
       "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇)",
-    images: ["/opengraph-image.jpg"],
+    images: [`${siteUrl}/og-image.jpg?v=3`],
   },
 };
 

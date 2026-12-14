@@ -11,18 +11,19 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)");
 ;
 ;
+const siteUrl = "https://tay-zar-aung-and-su-lae-mon.vercel.app";
 const metadata = {
-    metadataBase: new URL("https://tay-zar-and-su-lae.vercel.app"),
+    metadataBase: new URL(siteUrl),
     title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
     description: "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
     openGraph: {
         title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
         description: "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
-        url: "https://tay-zar-and-su-lae.vercel.app",
+        url: siteUrl,
         siteName: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding",
         images: [
             {
-                url: "/opengraph-image.jpg",
+                url: `${siteUrl}/og-image.jpg?v=3`,
                 width: 1200,
                 height: 630,
                 alt: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding Invitation"
@@ -36,7 +37,7 @@ const metadata = {
         title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
         description: "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇)",
         images: [
-            "/opengraph-image.jpg"
+            `${siteUrl}/og-image.jpg?v=3`
         ]
     }
 };
@@ -48,12 +49,12 @@ function RootLayout({ children }) {
             children: children
         }, void 0, false, {
             fileName: "[project]/app/layout.tsx",
-            lineNumber: 42,
+            lineNumber: 44,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/layout.tsx",
-        lineNumber: 41,
+        lineNumber: 43,
         columnNumber: 5
     }, this);
 }
