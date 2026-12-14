@@ -7,7 +7,7 @@ module.exports = mod;
 }),
 "[project]/app/opengraph-image.jpg (static in ecmascript, tag client)", ((__turbopack_context__) => {
 
-__turbopack_context__.v("/_next/static/media/opengraph-image.3bdx_d961wsq3.jpg" + (globalThis["NEXT_CLIENT_ASSET_SUFFIX"] || ''));}),
+__turbopack_context__.v("/_next/static/media/opengraph-image.2miev5n4lw4lw.jpg" + (globalThis["NEXT_CLIENT_ASSET_SUFFIX"] || ''));}),
 "[project]/app/opengraph-image.jpg.mjs { IMAGE => \"[project]/app/opengraph-image.jpg (static in ecmascript, tag client)\" } [app-rsc] (structured image object, ecmascript)", ((__turbopack_context__) => {
 "use strict";
 
@@ -19,8 +19,8 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$opengraph$2d$image$2e
 ;
 const __TURBOPACK__default__export__ = {
     src: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$opengraph$2d$image$2e$jpg__$28$static__in__ecmascript$2c$__tag__client$29$__["default"],
-    width: 1600,
-    height: 1066
+    width: 4039,
+    height: 6058
 };
 }),
 "[project]/app/page.tsx [app-rsc] (client reference proxy)", ((__turbopack_context__) => {
