@@ -4,11 +4,13 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin, Gift } from "lucide-react";
 
-const venueName = "နန်းထိုက်သူ ဟိုတယ် (Nan Htike Thu Hotel)";
-const venueAddress = "ကမ်းနားလမ်း၊ မကွေးမြို့ (Kannar Road, Magway)";
-const directionsUrl = "https://maps.app.goo.gl/oNYVoDF7AGHp6rd2A";
+const venueName = "The Palace by Golden Duck";
+const venueAddress = "၃၅ x ၅၂ ထောင့် ၊ မန္တလေးမြို့ (Corner of 35th & 52nd St, Mandalay)";
+const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  "The Palace by Golden Duck, 35th Street & 52nd Street, Mandalay"
+)}`;
 const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
-  "Nan Htike Thu Hotel, Kannar Road, Magway"
+  "The Palace by Golden Duck, Mandalay"
 )}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
 export default function Venue() {
@@ -26,7 +28,7 @@ export default function Venue() {
             Find your way
           </p>
           <h2 className="font-display mt-3 text-4xl font-light leading-tight sm:text-5xl md:text-6xl text-stone-900">
-            Meet us in<br />Magway
+            Meet us in<br />Mandalay
           </h2>
           <div className="mt-7 flex items-start gap-3 text-stone-700">
             <MapPin size={18} className="mt-1 shrink-0 text-[#B08C4A]" />
@@ -96,19 +98,19 @@ export default function Venue() {
                 မင်္ဂလာလက်ဖွဲ့
               </h4>
               <p className="text-xs text-stone-500 mt-1">
-                Cho Sandar Kyaw (KBZPay)
+                Dr. Tay Zar Aung / Dr. Su Lae Mon (KBZPay)
               </p>
             </div>
 
             <div className="my-6 p-2 bg-white rounded-xl shadow-sm border border-stone-200 flex items-center justify-center min-h-[260px] w-full max-w-[240px]">
               <Image
-                src="/kpay-qr.jpg"
-                alt="KBZPay QR Code"
-                width={200}
-                height={300}
-                loading="eager"
-                className="w-44 h-auto max-h-[250px] object-contain rounded-lg"
-              />
+  src="/kpay-qr.jpg?v=2"
+  alt="KBZPay QR Code"
+  width={200}
+  height={300}
+  unoptimized
+  className="w-44 h-auto max-h-[250px] object-contain rounded-lg"
+/>
             </div>
 
             <span className="text-xs text-[#005BAC] bg-blue-50 px-4 py-2 rounded-full font-medium">

@@ -12,20 +12,20 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 ;
 ;
 const metadata = {
-    metadataBase: new URL("https://aung-moe-hein-and-hnin-khet-cho.vercel.app"),
-    title: "Aung Moe Hein & Hnin Khet Cho - Wedding Invitation",
-    description: "စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဖိတ်ကြားလွှာ — မောင်အောင်မိုးဟိန်း နှင့် မနှင်းခက်ချို (၇.၁၂.၂၀၂၆၊ နန်းထိုက်သူ ဟိုတယ်၊ မကွေးမြို့)",
+    metadataBase: new URL("https://tay-zar-and-su-lae.vercel.app"),
+    title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
+    description: "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
     openGraph: {
-        title: "Aung Moe Hein & Hnin Khet Cho - Wedding Invitation",
-        description: "စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဖိတ်ကြားလွှာ — မောင်အောင်မိုးဟိန်း နှင့် မနှင်းခက်ချို (၇.၁၂.၂၀၂၆၊ နန်းထိုက်သူ ဟိုတယ်၊ မကွေးမြို့)",
-        url: "https://aung-moe-hein-and-hnin-khet-cho.vercel.app",
-        siteName: "Aung Moe Hein & Hnin Khet Cho Wedding",
+        title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
+        description: "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
+        url: "https://tay-zar-and-su-lae.vercel.app",
+        siteName: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding",
         images: [
             {
-                url: "https://aung-moe-hein-and-hnin-khet-cho.vercel.app/og-image.jpg?v=2",
+                url: "/opengraph-image.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Aung Moe Hein & Hnin Khet Cho Wedding Invitation"
+                alt: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding Invitation"
             }
         ],
         locale: "my_MM",
@@ -33,10 +33,10 @@ const metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Aung Moe Hein & Hnin Khet Cho - Wedding Invitation",
-        description: "စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဖိတ်ကြားလွှာ — မောင်အောင်မိုးဟိန်း နှင့် မနှင်းခက်ချို",
+        title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
+        description: "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇)",
         images: [
-            "/og-image.jpg"
+            "/opengraph-image.jpg"
         ]
     }
 };

@@ -666,6 +666,12 @@ img, video {
   margin-bottom: calc(.75rem * var(--tw-space-y-reverse));
 }
 
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(.625rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(.625rem * var(--tw-space-y-reverse));
+}
+
 .overflow-hidden {
   overflow: hidden;
 }
@@ -753,6 +759,10 @@ img, video {
 
 .border-white\/55 {
   border-color: #ffffff8c;
+}
+
+.border-\[\#D4AF37\]\/50 {
+  border-color: #d4af3780;
 }
 
 .bg-\[\#292524\] {
@@ -844,6 +854,10 @@ img, video {
 
 .bg-white\/80 {
   background-color: #fffc;
+}
+
+.bg-black\/30 {
+  background-color: #0000004d;
 }
 
 .bg-cover {

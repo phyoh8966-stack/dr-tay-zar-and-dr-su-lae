@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aung-moe-hein-and-hnin-khet-cho.vercel.app"),
-  title: "Aung Moe Hein & Hnin Khet Cho - Wedding Invitation",
+  metadataBase: new URL("https://tay-zar-and-su-lae.vercel.app"),
+  title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
   description:
-    "စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဖိတ်ကြားလွှာ — မောင်အောင်မိုးဟိန်း နှင့် မနှင်းခက်ချို (၇.၁၂.၂၀၂၆၊ နန်းထိုက်သူ ဟိုတယ်၊ မကွေးမြို့)",
+    "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
   openGraph: {
-    title: "Aung Moe Hein & Hnin Khet Cho - Wedding Invitation",
+    title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
     description:
-      "စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဖိတ်ကြားလွှာ — မောင်အောင်မိုးဟိန်း နှင့် မနှင်းခက်ချို (၇.၁၂.၂၀၂၆၊ နန်းထိုက်သူ ဟိုတယ်၊ မကွေးမြို့)",
-    url: "https://aung-moe-hein-and-hnin-khet-cho.vercel.app",
-    siteName: "Aung Moe Hein & Hnin Khet Cho Wedding",
+      "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
+    url: "https://tay-zar-and-su-lae.vercel.app",
+    siteName: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding",
     images: [
       {
-        url: "https://aung-moe-hein-and-hnin-khet-cho.vercel.app/og-image.jpg?v=2",
+        url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Aung Moe Hein & Hnin Khet Cho Wedding Invitation",
+        alt: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding Invitation",
       },
     ],
     locale: "my_MM",
@@ -25,10 +25,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aung Moe Hein & Hnin Khet Cho - Wedding Invitation",
+    title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
     description:
-      "စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဖိတ်ကြားလွှာ — မောင်အောင်မိုးဟိန်း နှင့် မနှင်းခက်ချို",
-    images: ["/og-image.jpg"],
+      "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇)",
+    images: ["/opengraph-image.jpg"],
   },
 };
 

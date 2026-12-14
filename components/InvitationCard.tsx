@@ -1,32 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-function getFormattedFutureDate(daysToAdd = 100): string {
-  const target = new Date();
-  target.setDate(target.getDate() + daysToAdd);
-  const day = String(target.getDate()).padStart(2, "0");
-  const month = target
-    .toLocaleDateString("en-US", { month: "long" })
-    .toUpperCase();
-  const year = target.getFullYear();
-  return `${day}. ${month}. ${year}`;
-}
-
 export default function InvitationCard() {
-  const [weddingDate, setWeddingDate] = useState("13. MARCH. 2027");
-
-  useEffect(() => {
-    setWeddingDate(getFormattedFutureDate(100));
-  }, []);
-
   return (
     <section className="flex justify-center items-center py-12 px-4 bg-[#fdfbf7]">
       {/* Vintage Frame Card Box */}
       <div className="relative max-w-lg w-full bg-[#fcfaf6] border-[6px] border-double border-[#2c2c2c] p-6 sm:p-10 text-center text-neutral-800 shadow-2xl rounded-sm">
         {/* Header Title */}
         <h2 className="text-xl sm:text-2xl font-bold tracking-wide text-neutral-900 mb-2 leading-snug">
-          စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဖိတ်ကြားလွှာ
+          ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ
         </h2>
 
         {/* Vintage Divider Ornament */}
@@ -41,33 +22,37 @@ export default function InvitationCard() {
           အနန္တောအနန္တငါးပါးဦးထိပ်ထားလျက်
         </p>
 
-        {/* Groom & Parents Section (Sample Names) */}
+        {/* Groom & Parents Section */}
         <div className="text-sm sm:text-base leading-relaxed space-y-1 mb-4">
-          <p className="text-xs sm:text-sm text-neutral-600">မကွေးမြို့နေ</p>
-          <p className="font-semibold text-neutral-900">
-            ဦးသိန်းဇော် + ဒေါ်ခင်မာလာ တို့၏သား
+          <p className="text-xs sm:text-sm text-neutral-600">
+            မန္တလေးမြို့၊ မင်းတဲအီကင်း၊ ကုန်သည်တော်ရပ်နေ
           </p>
-          <h3 className="text-2xl font-bold py-2 text-neutral-900 tracking-wider">
-            မောင်ဇေယျာဖြိုး
+          <p className="font-semibold text-neutral-900">
+            ဦးချိုတူး + ဒေါ်ချောစု (U Cho တိုက်ပုံအော်ဒါအထူးချုပ်) တို့၏သားကြီး
+          </p>
+          <h3 className="text-xl sm:text-2xl font-bold py-2 text-neutral-900 tracking-wide">
+            Dr. တေဇာအောင် M.B,B.S (MDY)
           </h3>
         </div>
 
         <p className="font-bold text-sm my-1 text-neutral-700">နှင့်</p>
 
-        {/* Bride & Parents Section (Sample Names) */}
+        {/* Bride & Parents Section */}
         <div className="text-sm sm:text-base leading-relaxed space-y-1 mb-5">
-          <p className="text-xs sm:text-sm text-neutral-600">မကွေးမြို့နေ</p>
-          <p className="font-semibold text-neutral-900">
-            ဦးမြင့်နိုင် + ဒေါ်အေးသန္တာ တို့၏သမီး
+          <p className="text-xs sm:text-sm text-neutral-600">
+            မန္တလေးတိုင်းဒေသကြီး၊ ချမ်းမြသာစည်မြို့နယ်၊ ကံသာယာရပ်ကွက်နေ
           </p>
-          <h3 className="text-2xl font-bold py-2 text-neutral-900 tracking-wider">
-            မနွယ်နီအောင် (ခ) မပန်းအိဖြူ
+          <p className="font-semibold text-neutral-900">
+            ဦးတင်မြင့်ဦး + ဒေါ်တင်မာဦး တို့၏သမီးကြီး
+          </p>
+          <h3 className="text-xl sm:text-2xl font-bold py-2 text-neutral-900 tracking-wide">
+            Dr. ဆုလဲ့မွန် M.B,B.S (MDY)
           </h3>
         </div>
 
         {/* Invitation Text */}
         <p className="text-xs sm:text-sm text-neutral-700 my-4 leading-relaxed font-medium">
-          တို့ကို နှစ်ဖက်မိဘတို့ဝတ်တရားရှိသည်နှင့်အညီ စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဆောင်နှင်းပေးမည်ဖြစ်ပါသဖြင့် ဂုဏ်သရေရှိလူကြီးမင်းတို့အား တက်ရောက်ချီးမြှင့်ပေးပါရန် နှစ်ဖက်သောလူကြီးမိဘများနှင့် မင်္ဂလာမောင်နှံတို့မှ ခင်မင်လေးစားစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်။
+          တို့၏ ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် နှစ်ဖက်သောလူကြီးမိဘများနှင့် မင်္ဂလာမောင်နှံတို့မှ ခင်မင်လေးစားစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်။
         </p>
 
         {/* Ornament Line */}
@@ -78,28 +63,31 @@ export default function InvitationCard() {
         </div>
 
         {/* Date, Time & Venue */}
-        <div className="space-y-3 text-neutral-800">
+        <div className="space-y-2.5 text-neutral-800">
+          <p className="text-xs sm:text-sm font-medium text-neutral-600">
+            ၁၃၈၈ ခုနှစ်၊ နတ်တော်လပြည့်ကျော် (၈) ရက်
+          </p>
           <div className="flex items-center justify-center gap-2">
             <span className="text-lg">📅</span>
-            <span className="font-bold tracking-wider text-base sm:text-lg">
-              {weddingDate}
+            <span className="font-bold tracking-wide text-base sm:text-lg">
+              ၁.၁.၂၀၂၇ (သောကြာနေ့)
             </span>
           </div>
           <div className="flex items-center justify-center gap-2">
             <span className="text-lg">🕒</span>
             <span className="font-semibold text-sm sm:text-base text-neutral-700">
-              8:00 AM - 12:00 PM
+              နံနက် (၀၉:၀၀) နာရီ မှ (၁၂:၀၀) နာရီ အထိ
             </span>
           </div>
           <div className="pt-2">
             <div className="flex items-center justify-center gap-1">
               <span className="text-lg">📍</span>
               <p className="font-bold text-sm sm:text-base text-neutral-900">
-                မင်္ဂလာကျင်းပမည့်နေရာ- နန်းထိုက်သူ ဟိုတယ် (Nan Htike Thu Hotel)
+                မင်္ဂလာကျင်းပမည့်နေရာ - The Palace by Golden Duck
               </p>
             </div>
-            <p className="text-xs text-neutral-600 mt-0.5">
-              ကမ်းနားလမ်း၊ မကွေးမြို့
+            <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
+              ၃၅ x ၅၂ ထောင့် ၊ မန္တလေးမြို့။
             </p>
           </div>
         </div>

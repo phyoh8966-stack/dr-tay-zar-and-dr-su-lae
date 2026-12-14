@@ -161,19 +161,21 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$mo
 ;
 ;
 ;
-const TARGET_DATE = "2026-12-07T08:00:00";
+const TARGET_DATE = "2027-01-01T09:00:00+06:30";
 function getTimeLeft(target) {
-    const difference = Math.max(0, new Date(target).getTime() - Date.now());
+    const rawDiff = new Date(target).getTime() - Date.now();
+    const difference = Math.max(0, rawDiff);
     return {
         days: Math.floor(difference / 86_400_000),
         hours: Math.floor(difference / 3_600_000 % 24),
         minutes: Math.floor(difference / 60_000 % 60),
-        seconds: Math.floor(difference / 1_000 % 60)
+        seconds: Math.floor(difference / 1_000 % 60),
+        isFinished: rawDiff <= 0
     };
 }
 function CountdownTimer({ date }) {
     const [timeLeft, setTimeLeft] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
-    const activeDate = TARGET_DATE;
+    const activeDate = date ?? TARGET_DATE;
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         const update = ()=>setTimeLeft(getTimeLeft(activeDate));
         update();
@@ -182,6 +184,23 @@ function CountdownTimer({ date }) {
     }, [
         activeDate
     ]);
+    if (timeLeft?.isFinished) {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "rounded-full border border-[#D4AF37]/50 bg-black/30 px-6 py-2.5 text-center backdrop-blur-sm",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "text-xs font-medium tracking-wider text-[#E8D8B6] sm:text-sm",
+                children: "မင်္ဂလာပွဲ အောင်မြင်စွာ ပြီးမြောက်ပါပြီ — ကျေးဇူးတင်ပါသည်"
+            }, void 0, false, {
+                fileName: "[project]/components/CountdownTimer.tsx",
+                lineNumber: 42,
+                columnNumber: 9
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/components/CountdownTimer.tsx",
+            lineNumber: 41,
+            columnNumber: 7
+        }, this);
+    }
     const units = [
         {
             label: "Days",
@@ -219,7 +238,7 @@ function CountdownTimer({ date }) {
                         children: String(value).padStart(2, "0")
                     }, value, false, {
                         fileName: "[project]/components/CountdownTimer.tsx",
-                        lineNumber: 42,
+                        lineNumber: 60,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -227,18 +246,18 @@ function CountdownTimer({ date }) {
                         children: label
                     }, void 0, false, {
                         fileName: "[project]/components/CountdownTimer.tsx",
-                        lineNumber: 50,
+                        lineNumber: 68,
                         columnNumber: 11
                     }, this)
                 ]
             }, label, true, {
                 fileName: "[project]/components/CountdownTimer.tsx",
-                lineNumber: 41,
+                lineNumber: 59,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/components/CountdownTimer.tsx",
-        lineNumber: 39,
+        lineNumber: 57,
         columnNumber: 5
     }, this);
 }
@@ -483,7 +502,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$CountdownTimer
 ;
 ;
 ;
-const weddingDate = "2026-12-07T08:00:00+06:30";
+const weddingDate = "2027-01-01T09:00:00+06:30";
 function Hero({ onOpenInvitation, isOpen }) {
     const petals = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMemo"])(()=>Array.from({
             length: 16
@@ -580,16 +599,16 @@ function Hero({ onOpenInvitation, isOpen }) {
                         },
                         className: "font-display mt-5 text-[3.8rem] font-light leading-[0.83] tracking-[-0.06em] sm:mt-7 sm:text-8xl md:text-9xl",
                         children: [
-                            "Phyo ",
+                            "Tay Zar ",
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 className: "block py-3 text-[2rem] italic text-[#D4AF37] sm:text-4xl",
                                 children: "&"
                             }, void 0, false, {
                                 fileName: "[project]/components/Hero.tsx",
                                 lineNumber: 83,
-                                columnNumber: 16
+                                columnNumber: 19
                             }, this),
-                            " Nwe"
+                            " Su Lae"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Hero.tsx",
@@ -634,7 +653,7 @@ function Hero({ onOpenInvitation, isOpen }) {
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                children: "MAGWAY, Myanmar"
+                                children: "MANDALAY, Myanmar"
                             }, void 0, false, {
                                 fileName: "[project]/components/Hero.tsx",
                                 lineNumber: 97,
@@ -655,7 +674,7 @@ function Hero({ onOpenInvitation, isOpen }) {
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                         className: "mb-3 text-[10px] uppercase tracking-[0.24em] text-white/70 sm:mb-5",
-                        children: "Monday · 7 December · 2026 · 8:00 AM - 12:00 PM"
+                        children: "Friday · 1 January · 2027 · 9:00 AM - 12:00 PM"
                     }, void 0, false, {
                         fileName: "[project]/components/Hero.tsx",
                         lineNumber: 101,
@@ -716,25 +735,9 @@ __turbopack_context__.s([
     ()=>InvitationCard
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
 "use client";
 ;
-;
-function getFormattedFutureDate(daysToAdd = 100) {
-    const target = new Date();
-    target.setDate(target.getDate() + daysToAdd);
-    const day = String(target.getDate()).padStart(2, "0");
-    const month = target.toLocaleDateString("en-US", {
-        month: "long"
-    }).toUpperCase();
-    const year = target.getFullYear();
-    return `${day}. ${month}. ${year}`;
-}
 function InvitationCard() {
-    const [weddingDate, setWeddingDate] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("13. MARCH. 2027");
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        setWeddingDate(getFormattedFutureDate(100));
-    }, []);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         className: "flex justify-center items-center py-12 px-4 bg-[#fdfbf7]",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -742,10 +745,10 @@ function InvitationCard() {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                     className: "text-xl sm:text-2xl font-bold tracking-wide text-neutral-900 mb-2 leading-snug",
-                    children: "စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဖိတ်ကြားလွှာ"
+                    children: "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ"
                 }, void 0, false, {
                     fileName: "[project]/components/InvitationCard.tsx",
-                    lineNumber: 28,
+                    lineNumber: 9,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -755,7 +758,7 @@ function InvitationCard() {
                             className: "h-[1px] w-12 bg-neutral-400"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 34,
+                            lineNumber: 15,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -763,20 +766,20 @@ function InvitationCard() {
                             children: "❦"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 35,
+                            lineNumber: 16,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                             className: "h-[1px] w-12 bg-neutral-400"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 36,
+                            lineNumber: 17,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/InvitationCard.tsx",
-                    lineNumber: 33,
+                    lineNumber: 14,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -784,7 +787,7 @@ function InvitationCard() {
                     children: "အနန္တောအနန္တငါးပါးဦးထိပ်ထားလျက်"
                 }, void 0, false, {
                     fileName: "[project]/components/InvitationCard.tsx",
-                    lineNumber: 40,
+                    lineNumber: 21,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -792,32 +795,32 @@ function InvitationCard() {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "text-xs sm:text-sm text-neutral-600",
-                            children: "မကွေးမြို့နေ"
+                            children: "မန္တလေးမြို့၊ မင်းတဲအီကင်း၊ ကုန်သည်တော်ရပ်နေ"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 46,
+                            lineNumber: 27,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "font-semibold text-neutral-900",
-                            children: "ဦးသိန်းဇော် + ဒေါ်ခင်မာလာ တို့၏သား"
+                            children: "ဦးချိုတူး + ဒေါ်ချောစု (U Cho တိုက်ပုံအော်ဒါအထူးချုပ်) တို့၏သားကြီး"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 47,
+                            lineNumber: 30,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "text-2xl font-bold py-2 text-neutral-900 tracking-wider",
-                            children: "မောင်ဇေယျာဖြိုး"
+                            className: "text-xl sm:text-2xl font-bold py-2 text-neutral-900 tracking-wide",
+                            children: "Dr. တေဇာအောင် M.B,B.S (MDY)"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 50,
+                            lineNumber: 33,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/InvitationCard.tsx",
-                    lineNumber: 45,
+                    lineNumber: 26,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -825,7 +828,7 @@ function InvitationCard() {
                     children: "နှင့်"
                 }, void 0, false, {
                     fileName: "[project]/components/InvitationCard.tsx",
-                    lineNumber: 55,
+                    lineNumber: 38,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -833,40 +836,40 @@ function InvitationCard() {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "text-xs sm:text-sm text-neutral-600",
-                            children: "မကွေးမြို့နေ"
+                            children: "မန္တလေးတိုင်းဒေသကြီး၊ ချမ်းမြသာစည်မြို့နယ်၊ ကံသာယာရပ်ကွက်နေ"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 59,
+                            lineNumber: 42,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "font-semibold text-neutral-900",
-                            children: "ဦးမြင့်နိုင် + ဒေါ်အေးသန္တာ တို့၏သမီး"
+                            children: "ဦးတင်မြင့်ဦး + ဒေါ်တင်မာဦး တို့၏သမီးကြီး"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 60,
+                            lineNumber: 45,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "text-2xl font-bold py-2 text-neutral-900 tracking-wider",
-                            children: "မနွယ်နီအောင် (ခ) မပန်းအိဖြူ"
+                            className: "text-xl sm:text-2xl font-bold py-2 text-neutral-900 tracking-wide",
+                            children: "Dr. ဆုလဲ့မွန် M.B,B.S (MDY)"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 63,
+                            lineNumber: 48,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/InvitationCard.tsx",
-                    lineNumber: 58,
+                    lineNumber: 41,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                     className: "text-xs sm:text-sm text-neutral-700 my-4 leading-relaxed font-medium",
-                    children: "တို့ကို နှစ်ဖက်မိဘတို့ဝတ်တရားရှိသည်နှင့်အညီ စုလျားရစ်ပတ်ထိမ်းမြားမင်္ဂလာဆောင်နှင်းပေးမည်ဖြစ်ပါသဖြင့် ဂုဏ်သရေရှိလူကြီးမင်းတို့အား တက်ရောက်ချီးမြှင့်ပေးပါရန် နှစ်ဖက်သောလူကြီးမိဘများနှင့် မင်္ဂလာမောင်နှံတို့မှ ခင်မင်လေးစားစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်။"
+                    children: "တို့၏ ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် နှစ်ဖက်သောလူကြီးမိဘများနှင့် မင်္ဂလာမောင်နှံတို့မှ ခင်မင်လေးစားစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်။"
                 }, void 0, false, {
                     fileName: "[project]/components/InvitationCard.tsx",
-                    lineNumber: 69,
+                    lineNumber: 54,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -876,7 +879,7 @@ function InvitationCard() {
                             className: "h-[1px] w-16 bg-neutral-400"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 75,
+                            lineNumber: 60,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -884,25 +887,33 @@ function InvitationCard() {
                             children: "◆"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 76,
+                            lineNumber: 61,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                             className: "h-[1px] w-16 bg-neutral-400"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 77,
+                            lineNumber: 62,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/InvitationCard.tsx",
-                    lineNumber: 74,
+                    lineNumber: 59,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "space-y-3 text-neutral-800",
+                    className: "space-y-2.5 text-neutral-800",
                     children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "text-xs sm:text-sm font-medium text-neutral-600",
+                            children: "၁၃၈၈ ခုနှစ်၊ နတ်တော်လပြည့်ကျော် (၈) ရက်"
+                        }, void 0, false, {
+                            fileName: "[project]/components/InvitationCard.tsx",
+                            lineNumber: 67,
+                            columnNumber: 11
+                        }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "flex items-center justify-center gap-2",
                             children: [
@@ -911,21 +922,21 @@ function InvitationCard() {
                                     children: "📅"
                                 }, void 0, false, {
                                     fileName: "[project]/components/InvitationCard.tsx",
-                                    lineNumber: 83,
+                                    lineNumber: 71,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "font-bold tracking-wider text-base sm:text-lg",
-                                    children: weddingDate
+                                    className: "font-bold tracking-wide text-base sm:text-lg",
+                                    children: "၁.၁.၂၀၂၇ (သောကြာနေ့)"
                                 }, void 0, false, {
                                     fileName: "[project]/components/InvitationCard.tsx",
-                                    lineNumber: 84,
+                                    lineNumber: 72,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 82,
+                            lineNumber: 70,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -936,21 +947,21 @@ function InvitationCard() {
                                     children: "🕒"
                                 }, void 0, false, {
                                     fileName: "[project]/components/InvitationCard.tsx",
-                                    lineNumber: 89,
+                                    lineNumber: 77,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     className: "font-semibold text-sm sm:text-base text-neutral-700",
-                                    children: "8:00 AM - 12:00 PM"
+                                    children: "နံနက် (၀၉:၀၀) နာရီ မှ (၁၂:၀၀) နာရီ အထိ"
                                 }, void 0, false, {
                                     fileName: "[project]/components/InvitationCard.tsx",
-                                    lineNumber: 90,
+                                    lineNumber: 78,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 88,
+                            lineNumber: 76,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -964,52 +975,52 @@ function InvitationCard() {
                                             children: "📍"
                                         }, void 0, false, {
                                             fileName: "[project]/components/InvitationCard.tsx",
-                                            lineNumber: 96,
+                                            lineNumber: 84,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "font-bold text-sm sm:text-base text-neutral-900",
-                                            children: "မင်္ဂလာကျင်းပမည့်နေရာ- နန်းထိုက်သူ ဟိုတယ် (Nan Htike Thu Hotel)"
+                                            children: "မင်္ဂလာကျင်းပမည့်နေရာ - The Palace by Golden Duck"
                                         }, void 0, false, {
                                             fileName: "[project]/components/InvitationCard.tsx",
-                                            lineNumber: 97,
+                                            lineNumber: 85,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/InvitationCard.tsx",
-                                    lineNumber: 95,
+                                    lineNumber: 83,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-xs text-neutral-600 mt-0.5",
-                                    children: "ကမ်းနားလမ်း၊ မကွေးမြို့"
+                                    className: "text-xs sm:text-sm text-neutral-600 mt-0.5",
+                                    children: "၃၅ x ၅၂ ထောင့် ၊ မန္တလေးမြို့။"
                                 }, void 0, false, {
                                     fileName: "[project]/components/InvitationCard.tsx",
-                                    lineNumber: 101,
+                                    lineNumber: 89,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/InvitationCard.tsx",
-                            lineNumber: 94,
+                            lineNumber: 82,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/InvitationCard.tsx",
-                    lineNumber: 81,
+                    lineNumber: 66,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/InvitationCard.tsx",
-            lineNumber: 26,
+            lineNumber: 7,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/InvitationCard.tsx",
-        lineNumber: 24,
+        lineNumber: 5,
         columnNumber: 5
     }, this);
 }
@@ -1225,10 +1236,10 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 ;
 ;
 ;
-const venueName = "နန်းထိုက်သူ ဟိုတယ် (Nan Htike Thu Hotel)";
-const venueAddress = "ကမ်းနားလမ်း၊ မကွေးမြို့ (Kannar Road, Magway)";
-const directionsUrl = "https://maps.app.goo.gl/oNYVoDF7AGHp6rd2A";
-const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent("Nan Htike Thu Hotel, Kannar Road, Magway")}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+const venueName = "The Palace by Golden Duck";
+const venueAddress = "၃၅ x ၅၂ ထောင့် ၊ မန္တလေးမြို့ (Corner of 35th & 52nd St, Mandalay)";
+const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("The Palace by Golden Duck, 35th Street & 52nd Street, Mandalay")}`;
+const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent("The Palace by Golden Duck, Mandalay")}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 function Venue() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         id: "venue",
@@ -1258,7 +1269,7 @@ function Venue() {
                                 children: "Find your way"
                             }, void 0, false, {
                                 fileName: "[project]/components/Venue.tsx",
-                                lineNumber: 25,
+                                lineNumber: 27,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1267,14 +1278,14 @@ function Venue() {
                                     "Meet us in",
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                         fileName: "[project]/components/Venue.tsx",
-                                        lineNumber: 29,
+                                        lineNumber: 31,
                                         columnNumber: 23
                                     }, this),
-                                    "Magway"
+                                    "Mandalay"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Venue.tsx",
-                                lineNumber: 28,
+                                lineNumber: 30,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1285,7 +1296,7 @@ function Venue() {
                                         className: "mt-1 shrink-0 text-[#B08C4A]"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Venue.tsx",
-                                        lineNumber: 32,
+                                        lineNumber: 34,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1295,7 +1306,7 @@ function Venue() {
                                                 children: venueName
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Venue.tsx",
-                                                lineNumber: 34,
+                                                lineNumber: 36,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1303,19 +1314,19 @@ function Venue() {
                                                 children: venueAddress
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Venue.tsx",
-                                                lineNumber: 35,
+                                                lineNumber: 37,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/Venue.tsx",
-                                        lineNumber: 33,
+                                        lineNumber: 35,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Venue.tsx",
-                                lineNumber: 31,
+                                lineNumber: 33,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1323,7 +1334,7 @@ function Venue() {
                                 children: "We look forward to welcoming you. Please allow a little extra time for your journey and arrive 15 minutes before the ceremony."
                             }, void 0, false, {
                                 fileName: "[project]/components/Venue.tsx",
-                                lineNumber: 38,
+                                lineNumber: 40,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1337,19 +1348,19 @@ function Venue() {
                                         size: 14
                                     }, void 0, false, {
                                         fileName: "[project]/components/Venue.tsx",
-                                        lineNumber: 47,
+                                        lineNumber: 49,
                                         columnNumber: 33
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Venue.tsx",
-                                lineNumber: 41,
+                                lineNumber: 43,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Venue.tsx",
-                        lineNumber: 19,
+                        lineNumber: 21,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -1381,18 +1392,18 @@ function Venue() {
                             referrerPolicy: "no-referrer-when-downgrade"
                         }, void 0, false, {
                             fileName: "[project]/components/Venue.tsx",
-                            lineNumber: 58,
+                            lineNumber: 60,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/Venue.tsx",
-                        lineNumber: 51,
+                        lineNumber: 53,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Venue.tsx",
-                lineNumber: 18,
+                lineNumber: 20,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -1421,7 +1432,7 @@ function Venue() {
                                 children: "Wedding Gift"
                             }, void 0, false, {
                                 fileName: "[project]/components/Venue.tsx",
-                                lineNumber: 79,
+                                lineNumber: 81,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1429,20 +1440,20 @@ function Venue() {
                                 children: "မင်္ဂလာလက်ဖွဲ့ ပေးပို့ရန်"
                             }, void 0, false, {
                                 fileName: "[project]/components/Venue.tsx",
-                                lineNumber: 82,
+                                lineNumber: 84,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "w-12 h-[1px] bg-[#B08C4A]/60 mx-auto mt-3"
                             }, void 0, false, {
                                 fileName: "[project]/components/Venue.tsx",
-                                lineNumber: 85,
+                                lineNumber: 87,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Venue.tsx",
-                        lineNumber: 78,
+                        lineNumber: 80,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1460,7 +1471,7 @@ function Venue() {
                                                     size: 16
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/Venue.tsx",
-                                                    lineNumber: 92,
+                                                    lineNumber: 94,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1468,13 +1479,13 @@ function Venue() {
                                                     children: "KBZPay"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/Venue.tsx",
-                                                    lineNumber: 93,
+                                                    lineNumber: 95,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/Venue.tsx",
-                                            lineNumber: 91,
+                                            lineNumber: 93,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -1482,40 +1493,40 @@ function Venue() {
                                             children: "မင်္ဂလာလက်ဖွဲ့"
                                         }, void 0, false, {
                                             fileName: "[project]/components/Venue.tsx",
-                                            lineNumber: 95,
+                                            lineNumber: 97,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "text-xs text-stone-500 mt-1",
-                                            children: "Cho Sandar Kyaw (KBZPay)"
+                                            children: "Dr. Tay Zar Aung / Dr. Su Lae Mon (KBZPay)"
                                         }, void 0, false, {
                                             fileName: "[project]/components/Venue.tsx",
-                                            lineNumber: 98,
+                                            lineNumber: 100,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/Venue.tsx",
-                                    lineNumber: 90,
+                                    lineNumber: 92,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "my-6 p-2 bg-white rounded-xl shadow-sm border border-stone-200 flex items-center justify-center min-h-[260px] w-full max-w-[240px]",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
-                                        src: "/kpay-qr.jpg",
+                                        src: "/kpay-qr.jpg?v=2",
                                         alt: "KBZPay QR Code",
                                         width: 200,
                                         height: 300,
-                                        loading: "eager",
+                                        unoptimized: true,
                                         className: "w-44 h-auto max-h-[250px] object-contain rounded-lg"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Venue.tsx",
-                                        lineNumber: 104,
+                                        lineNumber: 106,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/Venue.tsx",
-                                    lineNumber: 103,
+                                    lineNumber: 105,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1523,30 +1534,30 @@ function Venue() {
                                     children: "မင်္ဂလာလက်ဖွဲ့ မေတ္တာလက်ဆောင် ပေးပို့ရန်"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Venue.tsx",
-                                    lineNumber: 114,
+                                    lineNumber: 116,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/Venue.tsx",
-                            lineNumber: 89,
+                            lineNumber: 91,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/Venue.tsx",
-                        lineNumber: 88,
+                        lineNumber: 90,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Venue.tsx",
-                lineNumber: 71,
+                lineNumber: 73,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/Venue.tsx",
-        lineNumber: 16,
+        lineNumber: 18,
         columnNumber: 5
     }, this);
 }
