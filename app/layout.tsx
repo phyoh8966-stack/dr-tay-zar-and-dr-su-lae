@@ -1,36 +1,35 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://tay-zar-aung-and-su-lae-mon.vercel.app";
+const siteUrl = "https://tay-zar-and-su-lae.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
-  description:
-    "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
+  title: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
+  description: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
   openGraph: {
-    title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
-    description:
-      "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇၊ The Palace by Golden Duck၊ မန္တလေးမြို့)",
+    title: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
+    description: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
     url: siteUrl,
-    siteName: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding",
+    siteName: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
     images: [
       {
-        url: `${siteUrl}/og-image.jpg?v=3`,
+        url: `${siteUrl}/og-image.jpg?v=5`,
+        secureUrl: `${siteUrl}/og-image.jpg?v=5`,
+        type: "image/jpeg",
         width: 1200,
         height: 630,
-        alt: "Dr. Tay Zar Aung & Dr. Su Lae Mon Wedding Invitation",
+        alt: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
       },
     ],
-    locale: "my_MM",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dr. Tay Zar Aung & Dr. Su Lae Mon - Wedding Invitation",
-    description:
-      "ထိမ်းမြားမင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — Dr. တေဇာအောင် နှင့် Dr. ဆုလဲ့မွန် (၁.၁.၂၀၂၇)",
-    images: [`${siteUrl}/og-image.jpg?v=3`],
+    title: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
+    description: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
+    images: [`${siteUrl}/og-image.jpg?v=5`],
   },
 };
 
