@@ -98,7 +98,7 @@ export default function Venue() {
                 မင်္ဂလာလက်ဖွဲ့
               </h4>
               <p className="text-xs text-stone-500 mt-1">
-                Dr. Tay Zar Aung / Dr. Su Lae Mon (KBZPay)
+                Dr. Tay Zar Aung / Dr. Hsu Lae Mon (KBZPay)
               </p>
             </div>
 

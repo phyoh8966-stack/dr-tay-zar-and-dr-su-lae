@@ -14,13 +14,13 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 const siteUrl = "https://tayzar-sulae.vercel.app";
 const metadata = {
     metadataBase: new URL(siteUrl),
-    title: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
-    description: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
+    title: "Dr. Tay Zar Aung & Dr. Hsu Lae Mon",
+    description: "Dr. Tay Zar Aung & Dr. Hsu Lae Mon",
     openGraph: {
-        title: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
-        description: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
+        title: "Dr. Tay Zar Aung & Dr. Hsu Lae Mon",
+        description: "Dr. Tay Zar Aung & Dr. Hsu Lae Mon",
         url: siteUrl,
-        siteName: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
+        siteName: "Dr. Tay Zar Aung & Dr. Hsu Lae Mon",
         images: [
             {
                 url: `${siteUrl}/og-image.jpg?v=5`,
@@ -28,7 +28,7 @@ const metadata = {
                 type: "image/jpeg",
                 width: 1200,
                 height: 630,
-                alt: "Dr. Tay Zar Aung & Dr. Su Lae Mon"
+                alt: "Dr. Tay Zar Aung & Dr. Hsu Lae Mon"
             }
         ],
         locale: "en_US",
@@ -36,8 +36,8 @@ const metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
-        description: "Dr. Tay Zar Aung & Dr. Su Lae Mon",
+        title: "Dr. Tay Zar Aung & Dr. Hsu Lae Mon",
+        description: "Dr. Tay Zar Aung & Dr. Hsu   Lae Mon",
         images: [
             `${siteUrl}/og-image.jpg?v=5`
         ]
