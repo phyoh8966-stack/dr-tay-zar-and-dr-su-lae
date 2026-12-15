@@ -81,18 +81,17 @@ export default function InvitationCard() {
               နံနက် (၀၉:၀၀) နာရီ မှ (၁၂:၀၀) နာရီ အထိ
             </span>
           </div>
-          <div className="pt-2">
-            <div className="flex items-start justify-center gap-1.5">
-              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-amber-700 shrink-0 mt-0.5" />
-              <div className="text-center">
-                <p className="font-bold text-sm sm:text-base text-neutral-900 leading-snug">
-                  မင်္ဂလာကျင်းပမည့်နေရာ - <span className="inline-block">The Palace by Golden Duck</span>
-                </p>
-                <p className="text-xs sm:text-sm text-neutral-600 mt-1">
-                  ၃၅ x ၅၂ ထောင့် ၊ မန္တလေးမြို့။
-                </p>
-              </div>
-            </div>
+          <div className="pt-2 text-center">
+            <p className="font-bold text-sm sm:text-base text-neutral-900 leading-snug">
+              <span className="inline-flex items-center gap-1 align-middle">
+                <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-amber-700 shrink-0 inline" />
+                <span>မင်္ဂလာကျင်းပမည့်နေရာ -</span>
+              </span>{" "}
+              <span className="inline-block">The Palace by Golden Duck</span>
+            </p>
+            <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+              ၃၅ x ၅၂ ထောင့် ၊ မန္တလေးမြို့။
+            </p>
           </div>
         </div>
       </div>
