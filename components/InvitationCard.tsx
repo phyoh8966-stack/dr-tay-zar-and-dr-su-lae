@@ -40,7 +40,7 @@ export default function InvitationCard() {
         {/* Bride & Parents Section */}
         <div className="text-sm sm:text-base leading-relaxed space-y-1 mb-5">
           <p className="text-xs sm:text-sm text-neutral-600">
-            မန္တလေးတိုင်းဒေသကြီး၊ ချမ်းမြသာစည်မြို့နယ်၊ ကံသာယာရပ်ကွက်နေ
+            မန္တလေးမြို့၊ အကွက် (၅၅၃) ၊ အရှေ့အပ်ချုပ်ဝင်းနေ
           </p>
           <p className="font-semibold text-neutral-900">
             ဦးတင်မြင့်ဦး + ဒေါ်တင်မာဦး တို့၏သမီးကြီး

@@ -608,7 +608,7 @@ function Hero({ onOpenInvitation, isOpen }) {
                                 lineNumber: 83,
                                 columnNumber: 19
                             }, this),
-                            " Su Lae"
+                            " Hsu Lae"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Hero.tsx",
@@ -836,7 +836,7 @@ function InvitationCard() {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "text-xs sm:text-sm text-neutral-600",
-                            children: "မန္တလေးတိုင်းဒေသကြီး၊ ချမ်းမြသာစည်မြို့နယ်၊ ကံသာယာရပ်ကွက်နေ"
+                            children: "မန္တလေးမြို့၊ အကွက် (၅၅၃) ၊ အရှေ့အပ်ချုပ်ဝင်းနေ"
                         }, void 0, false, {
                             fileName: "[project]/components/InvitationCard.tsx",
                             lineNumber: 42,
