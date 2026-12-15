@@ -1,5 +1,7 @@
 "use client";
 
+import { Calendar, Clock, MapPin } from "lucide-react";
+
 export default function InvitationCard() {
   return (
     <section className="flex justify-center items-center py-12 px-4 bg-[#fdfbf7]">
@@ -68,20 +70,20 @@ export default function InvitationCard() {
             ၁၃၈၈ ခုနှစ်၊ နတ်တော်လပြည့်ကျော် (၈) ရက်
           </p>
           <div className="flex items-center justify-center gap-2">
-            <span className="text-lg">📅</span>
+            <Calendar className="w-5 h-5 text-amber-700 shrink-0" />
             <span className="font-bold tracking-wide text-base sm:text-lg">
               ၁.၁.၂၀၂၇ (သောကြာနေ့)
             </span>
           </div>
           <div className="flex items-center justify-center gap-2">
-            <span className="text-lg">🕒</span>
+            <Clock className="w-5 h-5 text-amber-700 shrink-0" />
             <span className="font-semibold text-sm sm:text-base text-neutral-700">
               နံနက် (၀၉:၀၀) နာရီ မှ (၁၂:၀၀) နာရီ အထိ
             </span>
           </div>
           <div className="pt-2">
-            <div className="flex items-center justify-center gap-1">
-              <span className="text-lg">📍</span>
+            <div className="flex items-center justify-center gap-1.5">
+              <MapPin className="w-5 h-5 text-amber-700 shrink-0" />
               <p className="font-bold text-sm sm:text-base text-neutral-900">
                 မင်္ဂလာကျင်းပမည့်နေရာ - The Palace by Golden Duck
               </p>
