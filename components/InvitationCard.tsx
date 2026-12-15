@@ -82,15 +82,17 @@ export default function InvitationCard() {
             </span>
           </div>
           <div className="pt-2">
-            <div className="flex items-center justify-center gap-1.5">
-              <MapPin className="w-5 h-5 text-amber-700 shrink-0" />
-              <p className="font-bold text-sm sm:text-base text-neutral-900">
-                မင်္ဂလာကျင်းပမည့်နေရာ - The Palace by Golden Duck
-              </p>
+            <div className="flex items-start justify-center gap-1.5">
+              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-amber-700 shrink-0 mt-0.5" />
+              <div className="text-center">
+                <p className="font-bold text-sm sm:text-base text-neutral-900 leading-snug">
+                  မင်္ဂလာကျင်းပမည့်နေရာ - <span className="inline-block">The Palace by Golden Duck</span>
+                </p>
+                <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+                  ၃၅ x ၅၂ ထောင့် ၊ မန္တလေးမြို့။
+                </p>
+              </div>
             </div>
-            <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
-              ၃၅ x ၅၂ ထောင့် ၊ မန္တလေးမြို့။
-            </p>
           </div>
         </div>
       </div>
